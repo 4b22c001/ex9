@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人首頁 - 簡介與成果展示</title>
+    
+    <!-- 1. 引入完整的 W3.CSS 官方樣式庫 (修正完整路徑) -->
+    <link rel="stylesheet" href="https://w3schools.com">
+    
+    <!-- 2. 引入 Google Fonts 字型 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- 3. 引入完整的 Font Awesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            color: #333333;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            font-family: 'Playfair Display', 'Noto Sans TC', serif;
+            letter-spacing: 2px;
+        }
+        /* 確保導覽列永遠在最上層，不會被圖片遮住 */
+        .w3-top {
+            z-index: 9999;
+        }
+        section {
+            scroll-margin-top: 60px;
+        }
+        .hero-bg {
+            height: 100vh;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://picsum.photos');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .resume-bg {
+            background-color: #2c3e50;
+            color: #ffffff;
+        }
+        .resume-border {
+            border-left: 3px solid #3498db;
+            padding-left: 15px;
+        }
+        .portfolio-bg {
+            background-color: #f0f4f8;
+        }
+        .card-hover {
+            transition: transform 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+        }
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 上方固定功能表列 -->
+    <div class="w3-top">
+        <div class="w3-bar w3-white w3-card w3-padding">
+            <div class="w3-content" style="max-width:1050px">
+                <a href="#home" onclick="jumpTo('home', event)" class="w3-bar-item w3-button w3-wide"><b>MY PAGE</b></a>
+
+                <!-- 電腦版導覽選項 -->
+                <div class="w3-right w3-hide-small">
+                    <a href="#home" onclick="jumpTo('home', event)" class="w3-bar-item w3-button">首頁</a>
+                    <a href="#about" onclick="jumpTo('about', event)" class="w3-bar-item w3-button">關於我</a>
+                    <a href="#resume" onclick="jumpTo('resume', event)" class="w3-bar-item w3-button">履歷</a>
+                    <a href="#hobbies" onclick="jumpTo('hobbies', event)" class="w3-bar-item w3-button">興趣</a>
+                    <a href="#portfolio" onclick="jumpTo('portfolio', event)" class="w3-bar-item w3-button">成果展示</a>
+                    
+                    <span class="w3-bar-item w3-text-light-grey">|</span>
+                    
+                    <a href="https://stust.edu.tw" target="_blank" class="w3-bar-item w3-button w3-text-blue w3-border w3-border-blue w3-round-xxlarge w3-small w3-margin-right">南臺科大 ↗</a>
+                    <a href="https://github.com" target="_blank" class="w3-bar-item w3-button w3-text-blue w3-border w3-border-blue w3-round-xxlarge w3-small">GitHub ↗</a>
+                </div>
+
+                <!-- 手機版漢堡選單按鈕 -->
+                <a href="javascript:void(0)" class="w3-bar-item w3-button w3-right w3-hide-large w3-hide-medium" onclick="toggleNav()">
+                    <i class="fa fa-bars"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobileMenu" class="w3-bar-block w3-white w3-hide w3-hide-large w3-hide-medium w3-card">
+            <a href="#home" onclick="jumpTo('home', event); toggleNav();" class="w3-bar-item w3-button">首頁</a>
+            <a href="#about" onclick="jumpTo('about', event); toggleNav();" class="w3-bar-item w3-button">關於我</a>
+            <a href="#resume" onclick="jumpTo('resume', event); toggleNav();" class="w3-bar-item w3-button">履歷</a>
+            <a href="#hobbies" onclick="jumpTo('hobbies', event); toggleNav();" class="w3-bar-item w3-button">興趣</a>
+            <a href="#portfolio" onclick="jumpTo('portfolio', event); toggleNav();" class="w3-bar-item w3-button">成果展示</a>
+            <a href="https://stust.edu.tw" target="_blank" class="w3-bar-item w3-button w3-text-blue">南臺科大 ↗</a>
+            <a href="https://github.com" target="_blank" class="w3-bar-item w3-button w3-text-blue">GitHub ↗</a>
+        </div>
+    </div>
+
+    <!-- 區塊一：主視覺滿版首頁 -->
+    <header id="home" class="hero-bg w3-display-container">
+        <div class="w3-display-middle w3-center w3-text-white w3-padding">
+            <h1 class="w3-jumbo w3-hide-small" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Welcome to My Webpage</h1>
+            <h1 class="w3-xxlarge w3-hide-large w3-hide-medium" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Welcome to My Webpage</h1>
+            <p class="w3-xlarge w3-text-light-grey" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">探索我的個人特質與課堂學習成果</p>
+        </div>
+    </header>
+
+    <!-- 區塊二：關於我 -->
+    <section id="about" class="w3-light-grey w3-padding-64">
+        <div class="w3-content w3-container" style="max-width:1050px">
+            <div class="w3-row-padding w3-center">
+                <div class="w3-col m5 w3-padding-large">
+                    <img src="https://picsum.photos" alt="個人大頭照" class="w3-circle w3-card-4 w3-image" style="width:260px; height:260px; object-fit:cover; border:6px solid #ffffff;">
+                </div>
+                <div class="w3-col m7 w3-left-align w3-padding-large">
+                    <h2 class="w3-xxlarge">關於我</h2>
+                    <p class="w3-large w3-text-grey">
+                        你好！我目前就讀於南臺科技大學，對網頁設計與資訊技術充滿熱情。
+                    </p>
+                    <p class="w3-text-grey">
+                        透過這門課程，我學習了如何運用 HTML5、CSS3 以及 W3.CSS 框架來建構具備響應式設計（RWD）的一頁式個人網站，將課堂所學轉化為實際可操作的網頁作品。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 區塊三：個人履歷 -->
+    <section id="resume" class="resume-bg w3-padding-64">
+        <div class="w3-content w3-container" style="max-width:1050px">
+            <div class="w3-row-padding">
+                <div class="w3-col m5 w3-right w3-center w3-padding-large">
+                    <img src="https://picsum.photos" alt="履歷配圖" class="w3-round-large w3-card-4 w3-image" style="max-height:320px; object-fit:cover;">
+                </div>
+                <div class="w3-col m7 w3-padding-large">
+                    <h2 class="w3-xxlarge w3-text-white">個人履歷</h2>
+                    <p class="w3-text-light-grey">求學經歷與專業技能累積</p>
+                    
+                    <div class="resume-border w3-margin-top">
+                        <h3 class="w3-large w3-text-white"><b>南臺科技大學 - 學士學位</b></h3>
+                        <p class="w3-text-light-grey w3-small">修習網頁程式設計、資料庫管理與介面設計等相關課程。</p>
+                    </div>
+
+                    <div class="resume-border w3-margin-top">
+                        <h3 class="w3-large w3-text-white"><b>網頁前端設計實作</b></h3>
+                        <p class="w3-text-light-grey w3-small">熟悉 HTML 結構語意、W3.CSS 響應式排版與基礎互動功能開發。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 區塊四：興趣喜好 -->
+    <section id="hobbies" class="w3-white w3-padding-64">
+        <div class="w3-content w3-container w3-center" style="max-width:1050px">
+            <h2 class="w3-xxlarge">興趣喜好</h2>
+            <p class="w3-text-grey">課餘時間我喜歡透過多元的活動充實生活與尋找靈感</p>
+
+            <div class="w3-row-padding w3-margin-top w3-left-align">
+                <div class="w3-third w3-margin-bottom">
+                    <div class="w3-card w3-light-grey w3-round-large card-hover" style="overflow:hidden;">
+                        <img src="https://picsum.photos" alt="攝影" style="width:100%; height:180px; object-fit:cover;">
+                        <div class="w3-container w3-padding">
+                            <h4><b>風景攝影</b></h4>
+                            <p class="w3-text-grey w3-small">喜歡用相機記錄校園與旅行中的光影變化，培養美感與構圖能力。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w3-third w3-margin-bottom">
+                    <div class="w3-card w3-light-grey w3-round-large card-hover" style="overflow:hidden;">
+                        <img src="https://picsum.photos" alt="閱讀" style="width:100%; height:180px; object-fit:cover;">
+                        <div class="w3-container w3-padding">
+                            <h4><b>閱讀與學習</b></h4>
+                            <p class="w3-text-grey w3-small">喜愛閱讀科技新知與設計趨勢文章，持續吸收新觀念。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w3-third w3-margin-bottom">
+                    <div class="w3-card w3-light-grey w3-round-large card-hover" style="overflow:hidden;">
+                        <img src="https://picsum.photos" alt="網頁設計" style="width:100%; height:180px; object-fit:cover;">
+                        <div class="w3-container w3-padding">
+                            <h4><b>網頁切版練習</b></h4>
+                            <p class="w3-text-grey w3-small">嘗試使用 W3.CSS 打造不同風格的版面配置，享受完成作品的成就感。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 區塊五：成果展示 -->
+    <section id="portfolio" class="portfolio-bg w3-padding-64">
